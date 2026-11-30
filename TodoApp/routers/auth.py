@@ -11,10 +11,12 @@ from database import sessionLocal
 from models import Users
 from passlib.context import CryptContext
 from fastapi.security import OAuth2PasswordRequestForm
-
+from jose import jwt
 
 router = APIRouter()
 
+SECRET_KEY = 'ac48d6c4eca2ca82144692f9d358f7b3ec2cfaf7509cb70811d2ae863281ccf1'
+ALGORITHM = 'hs256'
 bcrypt_context = CryptContext(schemes=['bcrypt'],deprecated='auto')
 
 
